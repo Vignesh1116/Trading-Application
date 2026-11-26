@@ -78,12 +78,13 @@ export default function SearchCommand({ renderAs = 'button', label = 'Add stock'
                 {isSearchMode ? 'No results found' : 'No stocks available'}
               </div>
             ) : (
-            <ul>
+            <>
               <div className="search-count">
                 {isSearchMode ? 'Search results' : 'Popular stocks'}
                 {` `}({displayStocks?.length || 0})
               </div>
-              {displayStocks?.map((stock, i) => (
+              <ul>
+                {displayStocks?.map((stock) => (
                   <li key={stock.symbol} className="search-item">
                     <Link
                         href={`/stocks/${stock.symbol}`}
@@ -102,8 +103,9 @@ export default function SearchCommand({ renderAs = 'button', label = 'Add stock'
                     {/*<Star />*/}
                     </Link>
                   </li>
-              ))}
-            </ul>
+                ))}
+              </ul>
+            </>
           )
           }
         </CommandList>

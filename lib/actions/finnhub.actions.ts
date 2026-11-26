@@ -98,16 +98,38 @@ export async function getNews(symbols?: string[]): Promise<MarketNewsArticle[]> 
   }
 }
 
+const FALLBACK_STOCKS: Array<{ symbol: string; name: string; exchange: string; type: string }> = [
+  { symbol: 'AAPL', name: 'Apple Inc.', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'MSFT', name: 'Microsoft Corporation', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'GOOGL', name: 'Alphabet Inc.', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'AMZN', name: 'Amazon.com, Inc.', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'NVDA', name: 'NVIDIA Corporation', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'TSLA', name: 'Tesla, Inc.', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'META', name: 'Meta Platforms, Inc.', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'NFLX', name: 'Netflix, Inc.', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'ORCL', name: 'Oracle Corporation', exchange: 'NYSE', type: 'Common Stock' },
+  { symbol: 'CRM', name: 'Salesforce, Inc.', exchange: 'NYSE', type: 'Common Stock' },
+  { symbol: 'AMD', name: 'Advanced Micro Devices, Inc.', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'INTC', name: 'Intel Corporation', exchange: 'NASDAQ', type: 'Common Stock' },
+  { symbol: 'JPM', name: 'JPMorgan Chase & Co.', exchange: 'NYSE', type: 'Common Stock' },
+  { symbol: 'WMT', name: 'Walmart Inc.', exchange: 'NYSE', type: 'Common Stock' },
+  { symbol: 'V', name: 'Visa Inc.', exchange: 'NYSE', type: 'Common Stock' },
+];
+
 export const searchStocks = cache(async (query?: string): Promise<StockWithWatchlistStatus[]> => {
   try {
     const token = process.env.FINNHUB_API_KEY ?? NEXT_PUBLIC_FINNHUB_API_KEY;
-    if (!token) {
-      // If no token, log and return empty to avoid throwing per requirements
-      console.error('Error in stock search:', new Error('FINNHUB API key is not configured'));
-      return [];
-    }
-
     const trimmed = typeof query === 'string' ? query.trim() : '';
+
+    if (!token) {
+      const lower = trimmed.toLowerCase();
+      const filtered = lower
+        ? FALLBACK_STOCKS.filter(
+            (s) => s.symbol.toLowerCase().includes(lower) || s.name.toLowerCase().includes(lower)
+          )
+        : FALLBACK_STOCKS;
+      return filtered.slice(0, 15).map((s) => ({ ...s, isInWatchlist: false }));
+    }
 
     let results: FinnhubSearchResult[] = [];
 

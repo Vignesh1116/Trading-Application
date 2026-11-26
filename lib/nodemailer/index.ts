@@ -14,8 +14,10 @@ export const sendWelcomeEmail = async ({ email, name, intro }: WelcomeEmailData)
         .replace('{{name}}', name)
         .replace('{{intro}}', intro);
 
+    const senderEmail = process.env.NODEMAILER_EMAIL || 'noreply@signalist.app';
+
     const mailOptions = {
-        from: `"Signalist" <signalist@jsmastery.pro>`,
+        from: `"Signalist" <${senderEmail}>`,
         to: email,
         subject: `Welcome to Signalist - your stock market toolkit is ready!`,
         text: 'Thanks for joining Signalist',
@@ -32,8 +34,10 @@ export const sendNewsSummaryEmail = async (
         .replace('{{date}}', date)
         .replace('{{newsContent}}', newsContent);
 
+    const senderEmail = process.env.NODEMAILER_EMAIL || 'noreply@signalist.app';
+
     const mailOptions = {
-        from: `"Signalist News" <signalist@jsmastery.pro>`,
+        from: `"Signalist News" <${senderEmail}>`,
         to: email,
         subject: `📈 Market News Summary Today - ${date}`,
         text: `Today's market news summary from Signalist`,
