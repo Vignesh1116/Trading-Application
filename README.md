@@ -160,6 +160,14 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser, create 
 
 ---
 
+## Prerequisites & Local Development Tips
+
+- **Node.js**: `v18.18+` or `v20+` recommended.
+- **MongoDB**: You can either connect to a cloud MongoDB Atlas instance or run the built-in memory server using `node scripts/local-mongo.mjs`.
+- **TradingView Widgets**: Embedded client-side widgets require an active internet connection to load charts and real-time feeds.
+
+---
+
 <div align="center">
-  Developed & maintained by <strong>Santhosh Kumar S</strong> (<a href="https://github.com/santhoshkumar7507">@santhoshkumar7507</a>)
+  Developed & maintained by <strong>Vignesh</strong> & <strong>Santhosh Kumar S</strong>
 </div>
