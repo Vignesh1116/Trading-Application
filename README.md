@@ -81,8 +81,8 @@
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/santhoshkumar7507/Trading-app.git
-cd Trading-app
+git clone https://github.com/Vignesh1116/Trading-Application.git
+cd Trading-Application
 npm install
 ```
 
