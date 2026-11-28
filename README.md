@@ -88,7 +88,13 @@ npm install
 
 ### 2. Configure Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root by copying from the provided `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+Or configure manually:
 
 ```env
 NODE_ENV=development
