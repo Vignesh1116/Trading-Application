@@ -30,9 +30,11 @@
 ## Key Features
 
 - **Live Market Dashboard**: Interactive TradingView Market Overview, S&P 500 Sector Heatmap, Real-Time Stock Quotes, and Top Market Stories.
+
 - **Deep Ticker Analytics (`/stocks/[symbol]`)**: Symbol summary header, interactive candlestick & baseline charts, technical analysis gauge, company profile, financial statements, and watchlist toggle.
 
 - **Fast Command Search (`Ctrl+K` / `Cmd+K`)**: Instant ticker lookup powered by Finnhub API with built-in popular stock fallback when running offline or without an API key.
+
 - **Authentication & Investor Onboarding**: Email/password sign-up and sign-in via Better Auth backed by MongoDB, capturing investment goals, risk tolerance, country, and preferred industry.
 
 - **Event-Driven AI Workflows (Inngest + Gemini)**:
