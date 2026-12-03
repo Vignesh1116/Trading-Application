@@ -1,3 +1,4 @@
+
 <div align="center">
   <h1>Signalist — Real-Time Stock Market & AI Insights Platform</h1>
   <p>
